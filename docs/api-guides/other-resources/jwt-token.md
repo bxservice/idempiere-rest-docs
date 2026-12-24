@@ -8,9 +8,13 @@ sidebar_position: 60
 
 This endpoint returns the key used to sign the JWT token.
 
+:::tip KrakenD doesn't need this endpoint
+KrakenD can read the key from a local file, so you can keep the endpoint disabled. See [KrakenD without exposing the key](../configuration/sysconfig_keys.md#krakend-without-exposing-the-key).
+:::
+
 :::danger
- Exposing the signature key is intended **exclusively** for integration with API gateways that require it (e.g., Krakend).  
- This endpoint **MUST** be hidden from public access and exposed **only** to the API gateway.  
+ Exposing the signature key is intended **exclusively** for API gateways that can only get the key from a URL.
+ This endpoint **MUST** be hidden from public access and exposed **only** to the API gateway.
  **Do not expose this endpoint to the internet** as it opens up your REST interface to attacks via modified JWT tokens.
 :::
 
@@ -36,7 +40,7 @@ A JSON object containing the key(s) used to sign the JWT tokens:
 {
   "keys": [
     {
-      "alg": "HS256",
+      "alg": "HS512",
       "k": "your-key-here",
       "kid": "key-id",
       "kty": "oct"
@@ -45,7 +49,7 @@ A JSON object containing the key(s) used to sign the JWT tokens:
 }
 ```
 
-- `alg`: Algorithm used (e.g., HS256)
+- `alg`: Algorithm used (`HS512`)
 - `k`: The key value
 - `kid`: Key identifier
 - `kty`: Key type (e.g., `oct` for symmetric keys)
