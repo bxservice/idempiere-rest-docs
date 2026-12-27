@@ -297,5 +297,5 @@ cannot be used to discover which addresses are registered):
 - The `verifiedToken` is **single-use** and short-lived.
 
 The flow is tuned through the core `PASSWORD_RESET_*` System Configurator keys (documented with the
-core *Code-based password reset* feature), not through REST-specific SysConfig keys.
+core [*Code-based password reset* feature](https://docs.idempiere.org/docs/new-features/v13/code-based-password-reset)), not through REST-specific SysConfig keys.
 :::
